@@ -1,0 +1,5 @@
+维保单位插入：Organizations、EleMTOrgs
+账号插入：Persons、Users、OrganizationUsers、UserRoles、Sessioners
+电梯插入：Elevators、Equipments
+使用单位插入：Organizations、EleUseOrgs
+制造单位插入：Organizations

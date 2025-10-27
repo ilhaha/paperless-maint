@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.ilhaha.paperlessmaint.mapper.OrganizationMapper">
+
+    <insert id="insertEleMTOrg">
+        INSERT INTO EleMTOrgs (Id)
+        VALUES (#{id})
+    </insert>
+
+    <insert id="insertEleUseOrg">
+        INSERT INTO EleUseOrgs (Id)
+        VALUES (#{id})
+    </insert>
+
+    <select id="getAddress" resultType="com.ilhaha.paperlessmaint.model.dto.ChinaAddressDTO">
+        SELECT s.id, s.name AS privateName, p.name AS cityName
+        FROM 　ChinaAddresses s
+                 LEFT JOIN ChinaAddresses p
+                           ON s.ParentId = p.AddCode AND p.IsDeleted = 0
+        WHERE s.addcode = #{addressCode}
+          AND s.Level = 3
+          AND s.IsDeleted = 0
+    </select>
+
+    <select id="selectCountByName" resultType="com.ilhaha.paperlessmaint.model.entity.Organization">
+        SELECT *
+        FROM Organizations
+        WHERE OrganizationName = #{organizationName}
+          AND IsDeleted = 0
+          AND OrgFunType = #{orgType}
+    </select>
+
+</mapper>

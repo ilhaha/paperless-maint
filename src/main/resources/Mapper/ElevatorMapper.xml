@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.ilhaha.paperlessmaint.mapper.ElevatorMapper">
+
+    <select id="getMaxEMCode" resultType="java.lang.String">
+        SELECT
+            RIGHT(REPLICATE('0', 6) + CAST(ISNULL(MAX(CAST(EleEMCode AS INT)), 0) + 1 AS VARCHAR), 6) AS nextCode
+        FROM Elevators;
+    </select>
+
+</mapper>
